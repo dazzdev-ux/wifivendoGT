@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WiFiVendo - Fast. Reliable. Affordable WiFi</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        a {
+            color: #00d4ff;
+            text-decoration: none;
+        }
+        a:hover {
+            color: #00ffff;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .section {
+            padding: 80px 0;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .text-center {
+            text-align: center;
+        }
+        .glow {
+            text-shadow: 0 0 10px #00d4ff, 0 0 20px #00d4ff, 0 0 30px #00d4ff;
+        }
+        .neon-border {
+            border: 2px solid #00d4ff;
+            box-shadow: 0 0 10px #00d4ff;
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+            animation: pulse 4s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease-out;
+        }
+        .hero-content p {
+            font-size: 1.5rem;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* About Section */
+        #about .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        #about .text {
+            flex: 1;
+            min-width: 300px;
+        }
+        #about .image-placeholder {
+            flex: 1;
+            min-width: 300px;
+            height: 300px;
+            background: linear-gradient(45deg, #00d4ff, #8a2be2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #0a0a0a;
+            animation: rotate 10s infinite linear;
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Services Section */
+        #services .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #00ffff;
+        }
+
+        /* Pricing Section */
+        #pricing {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+        #pricing .price {
+            font-size: 5rem;
+            font-weight: bold;
+            color: #00d4ff;
+            text-shadow: 0 0 20px #00d4ff;
+            animation: glowPulse 2s infinite;
+        }
+        @keyframes glowPulse {
+            0%, 100% { text-shadow: 0 0 20px #00d4ff; }
+            50% { text-shadow: 0 0 40px #00d4ff, 0 0 60px #00d4ff; }
+        }
+
+        /* WiFi Vendo Section */
+        #wifi-vendo .wifi-visual {
+            position: relative;
+            height: 200px;
+            margin: 40px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .signal {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border: 2px solid #00d4ff;
+            border-radius: 50%;
+            animation: signalWave 2s infinite ease-in-out;
+        }
+        .signal:nth-child(1) { animation-delay: 0s; }
+        .signal:nth-child(2) { animation-delay: 0.5s; width: 70px; height: 70px; }
+        .signal:nth-child(3) { animation-delay: 1s; width: 90px; height: 90px; }
+        @keyframes signalWave {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(1); opacity: 0; }
+        }
+
+        /* Contact Section */
+        #contact {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        #contact .contact-info {
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            padding: 20px 0;
+            text-align: center;
+            border-top: 1px solid #00d4ff;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content p { font-size: 1.2rem; }
+            #about .container { flex-direction: column; }
+            #services .services-grid { grid-template-columns: 1fr; }
+            #pricing .price { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section id="hero" class="section visible">
+        <div class="container text-center hero-content">
+            <h1 class="glow">WiFiVendo</h1>
+            <p>Fast. Reliable. Affordable WiFi</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="text">
+                <h2>About Us</h2>
+                <p>Meet Gilbert Tano, the owner of WiFiVendo. With a background as a former PLDT Field Technician and FiberX Technician, Gilbert brings field all-around expertise to deliver top-notch internet services. His professionalism and technical skills ensure reliable connectivity for homes and businesses.</p>
+            </div>
+            <div class="image-placeholder">
+                GT
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="text-center">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">📶</div>
+                    <h3>WiFi Vendo</h3>
+                    <p>Coin-based or prepaid WiFi service for instant connectivity.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <h3>Home-to-Home Internet Installation</h3>
+                    <p>Professional installation of fast and reliable internet for homes and small businesses.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="section">
+        <div class="container text-center">
+            <h2>Pricing</h2>
+            <p class="price">600 Pesos / Month</p>
+            <p>Get unlimited access to high-speed internet.</p>
+        </div>
+    </section>
+
+    <!-- WiFi Vendo Section -->
+    <section id="wifi-vendo" class="section">
+        <div class="container text-center">
+            <h2>WiFi Vendo</h2>
+            <p>Our WiFi Vendo service offers a modern, coin-based or prepaid WiFi solution. Simply insert coins or load prepaid credits for immediate access to fast, secure internet. It's designed for convenience, reliability, and advanced network management.</p>
+            <div class="wifi-visual">
+                <div class="signal"></div>
+                <div class="signal"></div>
+                <div class="signal"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container text-center">
+            <h2>Contact Us</h2>
+            <p class="contact-info">Reach out via Facebook: <a href="https://www.facebook.com/sheraiwinshe">Sherai Winshe</a></p>
+            <p>Also known as: Sherai Tano / Shera Sherai</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 WiFiVendo by Gilbert Tano. Fast, Reliable, Affordable WiFi Services.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Animation Script
+        const sections = document.querySelectorAll('.section');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
